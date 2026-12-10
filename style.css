@@ -1,0 +1,24 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { height: 100vh; overflow: hidden; background: #050816;
+       font-family: "Segoe UI", system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+.card {
+  position: absolute; left: 50%; top: 50%; width: 260px; padding: 22px 22px 18px;
+  transform: translate(-50%, -50%); border-radius: 18px; color: #fff;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.card h1 { font-size: 18px; margin-bottom: 4px; }
+.card p { font-size: 11px; opacity: 0.7; margin-bottom: 14px; }
+.card input {
+  width: 100%; padding: 9px 11px; margin-bottom: 9px; border-radius: 9px; font-size: 12px;
+  color: #fff; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); outline: none;
+}
+.card input:focus { border-color: #8be9ff; }
+.card.error input[type=password] { border-color: #ff4d6d; }
+.card button {
+  width: 100%; padding: 9px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 600;
+  color: #06121f; background: linear-gradient(90deg, #8be9ff, #b49cff); cursor: pointer;
+}
+.hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: rgba(255,255,255,.55); font-size: 12px; }
+.msg { height: 16px; margin-top: 8px; font-size: 11px; text-align: center; }
