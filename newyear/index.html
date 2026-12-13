@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Новым годом!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stars"></div>
+  <div id="snow"></div>
+  <canvas id="fx"></canvas>
+  <button id="sound" title="Звук">🔊</button>
+
+  <!-- горы внизу -->
+  <svg class="mountains" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <path d="M0 220 L0 140 L160 60 L300 150 L470 30 L640 140 L800 70 L960 160 L1120 50 L1290 140 L1440 90 L1440 220 Z" fill="#141a3a"/>
+    <path d="M470 30 L420 75 L450 70 L470 85 L495 68 L520 78 Z M1120 50 L1075 90 L1100 85 L1120 98 L1142 84 L1165 92 Z" fill="#e8eeff" opacity="0.9"/>
+    <path d="M0 220 L0 175 L220 120 L420 190 L700 130 L980 195 L1240 140 L1440 180 L1440 220 Z" fill="#0d1230"/>
+  </svg>
+
+  <main>
+    <p class="to" id="to"></p>
+
+    <!-- счётчик до Нового года -->
+    <div class="countdown" id="countdown">
+      <p class="label">До Нового года осталось</p>
+      <div class="timer">
+        <div><b id="d">0</b><span>дней</span></div>
+        <div><b id="h">0</b><span>часов</span></div>
+        <div><b id="m">0</b><span>минут</span></div>
+        <div><b id="s">0</b><span>секунд</span></div>
+      </div>
+    </div>
+
+    <h1 id="title" class="hidden">С Новым <span id="year"></span> годом!</h1>
+
+    <!-- ёлка -->
+    <div class="tree-wrap">
+      <svg class="tree" id="tree" viewBox="0 0 300 380">
+        <polygon id="star" class="star" points="150,8 160,36 190,36 166,54 175,82 150,65 125,82 134,54 110,36 140,36"/>
+        <polygon points="150,60 215,150 85,150" fill="#1f7a4d"/>
+        <polygon points="150,110 240,230 60,230" fill="#1a6a43"/>
+        <polygon points="150,170 270,320 30,320" fill="#155a39"/>
+        <rect x="132" y="320" width="36" height="40" rx="4" fill="#6b3f1f"/>
+        <g id="lights"></g>
+        <g id="balls"></g>
+      </svg>
+      <p class="hint" id="hint">Нажми на ёлку, чтобы зажечь огни ✨</p>
+    </div>
+  </main>
+
+  <!-- окошко с пожеланием -->
+  <div class="popup hidden" id="popup">
+    <div class="popup-card">
+      <div class="popup-emoji" id="popup-emoji"></div>
+      <p id="popup-text"></p>
+      <button id="popup-close">Спасибо! 💖</button>
+    </div>
+  </div>
+
+  <!-- поделиться -->
+  <section class="share hidden" id="share">
+    <p>Поздравь друга — впиши его имя:</p>
+    <div class="share-row">
+      <input id="friend" placeholder="Например, Айбек" maxlength="30">
+      <button id="make">Создать ссылку</button>
+    </div>
+    <p class="copied hidden" id="copied">Ссылка скопирована! Отправь её другу 🎁</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
