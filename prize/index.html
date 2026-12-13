@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С днём рождения!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- снег и конфетти поверх всего -->
+  <div id="snow"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- ЭКРАН 1: подарок -->
+  <section class="screen active" id="screen-gift">
+    <p class="small">Тебе пришла посылка...</p>
+    <div class="gift" id="gift">
+      <div class="lid"></div>
+      <div class="box"></div>
+    </div>
+    <p class="hint">Нажми на подарок 👆</p>
+  </section>
+
+  <!-- ЭКРАН 2: поздравление и шарики -->
+  <section class="screen" id="screen-hello">
+    <div id="balloons"></div>
+    <div class="content">
+      <h1>С днём рождения,<br><span id="name" class="accent"></span>!</h1>
+      <div class="age-circle">
+        <span>Тебе уже</span>
+        <b id="age"></b>
+      </div>
+      <p id="subtitle" class="small"></p>
+      <p class="hint" id="pop-hint">Лопни шарики! 🎈</p>
+      <button data-next>Дальше ➜</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: торт со свечками -->
+  <section class="screen" id="screen-cake">
+    <h2>Задуй все свечки! 🕯️</h2>
+    <p class="hint">Нажимай на огоньки</p>
+    <div class="cake">
+      <div class="candles" id="candles"></div>
+      <div class="layer top"></div>
+      <div class="layer bottom"></div>
+      <div class="plate"></div>
+    </div>
+    <h2 id="wish-msg" class="hidden accent">Загадай желание! ✨</h2>
+    <button data-next class="hidden" id="cake-next">Дальше ➜</button>
+  </section>
+
+  <!-- ЭКРАН 4: три сюрприза -->
+  <section class="screen" id="screen-cards">
+    <h2>Для тебя 3 сюрприза 🎁</h2>
+    <p class="hint">Открой каждый</p>
+    <div class="cards" id="cards"></div>
+    <button data-next class="hidden" id="cards-next">Дальше ➜</button>
+  </section>
+
+  <!-- ЭКРАН 5: письмо -->
+  <section class="screen" id="screen-letter">
+    <div class="envelope" id="envelope">💌</div>
+    <p class="hint" id="envelope-hint">Тебе письмо! Открой его</p>
+    <div class="letter hidden" id="letter">
+      <p id="letter-text"></p>
+      <p class="sign hidden" id="sign"></p>
+    </div>
+    <button data-next class="hidden" id="letter-next">Дальше ➜</button>
+  </section>
+
+  <!-- ЭКРАН 6: финал с салютом -->
+  <section class="screen" id="screen-final">
+    <div class="content">
+      <div class="big-emoji" id="final-emoji"></div>
+      <h1 id="final-text" class="accent"></h1>
+      <p class="small">С днём рождения! 🎂</p>
+      <button id="again">Посмотреть ещё раз 🔁</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

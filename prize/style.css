@@ -1,0 +1,188 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --main: #ff5fa2;
+  --light: #ffd1e6;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #2a1b5e, #0b0b1e 70%);
+  font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  user-select: none;
+}
+
+h1 { font-size: clamp(32px, 7vw, 56px); margin-bottom: 20px; }
+h2 { font-size: clamp(24px, 5vw, 36px); margin-bottom: 8px; }
+.accent { color: var(--main); text-shadow: 0 0 20px var(--main); }
+.small { font-size: 20px; opacity: 0.9; margin: 12px 0; }
+.hint { color: var(--light); font-size: 18px; margin: 14px 0; animation: blink 1.5s infinite; }
+.hidden { display: none !important; }
+
+button {
+  margin-top: 20px;
+  padding: 14px 36px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, var(--main), #8b5cf6);
+  box-shadow: 0 0 25px var(--main);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s;
+}
+button:hover { transform: scale(1.08); }
+
+/* ---------- экраны ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9);
+  transition: opacity 0.6s, transform 0.6s, visibility 0.6s;
+}
+.screen.active { opacity: 1; visibility: visible; transform: scale(1); }
+.content { position: relative; z-index: 2; pointer-events: none; }
+
+/* ---------- снег и конфетти ---------- */
+#snow, #confetti { position: fixed; inset: 0; pointer-events: none; }
+#confetti { z-index: 50; }
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* ---------- экран 1: подарок ---------- */
+.gift { position: relative; width: 180px; height: 180px; margin: 30px 0; cursor: pointer; }
+.gift .box {
+  position: absolute; bottom: 0; width: 100%; height: 130px;
+  background: var(--main);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(90deg, transparent 43%, #ffe066 43%, #ffe066 57%, transparent 57%);
+}
+.gift .lid {
+  position: absolute; top: 20px; left: -10px; width: 200px; height: 45px; z-index: 2;
+  background: var(--main);
+  filter: brightness(1.15);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(90deg, transparent 43%, #ffe066 43%, #ffe066 57%, transparent 57%);
+  transition: transform 0.8s;
+}
+.gift .lid::before, .gift .lid::after {
+  content: ""; position: absolute; top: -34px; width: 44px; height: 38px;
+  border: 10px solid #ffe066; border-radius: 50% 50% 0 50%;
+}
+.gift .lid::before { left: 52px; transform: rotate(-20deg); }
+.gift .lid::after { right: 52px; transform: scaleX(-1) rotate(-20deg); }
+.gift.shake { animation: shake 0.15s infinite; }
+.gift.open .lid { transform: translateY(-160px) rotate(-30deg); opacity: 0; transition: transform 0.8s, opacity 0.8s 0.4s; }
+@keyframes shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+/* ---------- экран 2: возраст и шарики ---------- */
+.age-circle {
+  width: 150px; height: 150px; margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid var(--main);
+  box-shadow: 0 0 30px var(--main);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.age-circle b { font-size: 64px; line-height: 1; }
+#balloons { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.balloon {
+  position: absolute; bottom: -160px;
+  width: 70px; height: 90px;
+  border-radius: 50% 50% 48% 48%;
+  background: var(--c);
+  box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  animation: rise linear infinite;
+}
+.balloon::after {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  width: 2px; height: 60px; background: rgba(255, 255, 255, 0.5);
+}
+@keyframes rise { to { transform: translateY(calc(-100vh - 260px)); } }
+
+/* ---------- экран 3: торт ---------- */
+.cake { position: relative; width: 260px; margin: 30px 0 10px; }
+.candles { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 20px; min-height: 80px; align-items: flex-end; }
+.candle {
+  position: relative; width: 14px; height: 50px; cursor: pointer;
+  background: repeating-linear-gradient(45deg, #fff 0 6px, var(--main) 6px 12px);
+  border-radius: 3px;
+}
+.flame {
+  position: absolute; bottom: 100%; left: 50%; width: 16px; height: 24px; margin-left: -8px;
+  background: radial-gradient(circle at 50% 70%, #fff7b0, #ffb300 60%, #ff5a00);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 0 20px #ffb300;
+  animation: flicker 0.3s infinite alternate;
+}
+.flame.out { animation: none; background: #999; box-shadow: none; opacity: 0; transition: opacity 0.6s; }
+@keyframes flicker { to { transform: scale(1.1, 0.9) rotate(3deg); } }
+.layer { height: 70px; border-radius: 14px; }
+.layer.top {
+  width: 80%; margin: 0 auto;
+  background: var(--light);
+  border-top: 14px solid #fff;
+}
+.layer.bottom {
+  background: var(--main);
+  border-top: 14px solid #fff;
+  height: 90px;
+}
+.plate { height: 14px; width: 120%; margin-left: -10%; background: #ddd; border-radius: 50%; }
+
+/* ---------- экран 4: карточки ---------- */
+.cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+.card { width: 150px; height: 190px; perspective: 800px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+  position: absolute; inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px;
+}
+.card-front { background: linear-gradient(135deg, var(--main), #8b5cf6); font-size: 56px; }
+.card-back { background: #fff; color: #333; font-size: 18px; transform: rotateY(180deg); }
+
+/* ---------- экран 5: письмо ---------- */
+.envelope { font-size: 120px; cursor: pointer; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+.letter {
+  max-width: 520px; width: 100%;
+  background: #fffaf0; color: #333;
+  border-radius: 16px;
+  padding: 28px;
+  font-size: 20px; line-height: 1.5;
+  text-align: left;
+  box-shadow: 0 0 40px var(--main);
+  white-space: pre-line;
+}
+.sign { text-align: right; margin-top: 16px; font-weight: bold; color: var(--main); }
+
+/* ---------- экран 6: финал ---------- */
+.big-emoji { font-size: 100px; animation: pulse 1.2s infinite; }
