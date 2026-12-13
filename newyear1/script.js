@@ -216,11 +216,13 @@ const nextYear = now0.getMonth() === 0 && now0.getDate() <= 14 ? now0.getFullYea
 document.getElementById("year").textContent = nextYear;
 const target = new Date(nextYear, 0, 1, 0, 0, 0);
 let celebrated = false;
+let fireworksOn = false;
+let newYearShown = false;
 
 function updateTimer() {
   const diff = target - new Date();
   if (diff <= 0) {
-    if (!celebrated) celebrate();
+    if (!newYearShown) { newYearShown = true; celebrate(); }
     return;
   }
   const sec = Math.floor(diff / 1000);
@@ -256,7 +258,7 @@ if (typeof THREE === "undefined") {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 3.4, 14);
-  camera.lookAt(0, 2.6, 0);
+  camera.lookAt(0, 2.85, 0);
 
   // отражения для блестящих шариков: маленькая «комната» со светом
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -546,15 +548,15 @@ if (typeof THREE === "undefined") {
   gift(-0.45, 1.7, 0.35, 0.3, 0.35, 0xd4a017, 0xb3001b, 0.2);
 
   // --- размер ---
-  function resize() {
+  function resize3d() {
     const w = box.clientWidth, h = box.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = w / h < 0.8 ? 15.5 : 14;
+    camera.position.z = w / h < 0.8 ? 17 : 16;
     camera.updateProjectionMatrix();
   }
-  resize();
-  window.addEventListener("resize", resize);
+  resize3d();
+  window.addEventListener("resize", resize3d);
 
   function toScreen(obj) {
     const v = new THREE.Vector3();
@@ -674,17 +676,29 @@ document.getElementById("popup-close").addEventListener("click", () => {
 // ========== Праздник: надпись, мелодия, салют ==========
 function celebrate() {
   celebrated = true;
-  document.getElementById("countdown").classList.add("hidden");
-  document.getElementById("title").classList.remove("hidden");
+  const title = document.getElementById("title");
+  const isNewYear = new Date() >= target;
+  if (isNewYear) {
+    // наступил Новый год: убираем счётчик
+    newYearShown = true;
+    title.innerHTML = "С Новым " + nextYear + " годом!";
+    document.getElementById("countdown").classList.add("hidden");
+  } else {
+    // ещё декабрь: «с наступающим», счётчик остаётся
+    title.innerHTML = "С наступающим " + nextYear + " годом!";
+  }
+  title.classList.remove("hidden");
   if (!muted && audio) playJingle();
+  if (fireworksOn) return;
+  fireworksOn = true;
   function launch() {
     const x = canvas.width * (0.15 + Math.random() * 0.7);
     const y = canvas.height * (0.1 + Math.random() * 0.35);
     sfx.firework();
     setTimeout(() => firework(x, y), 650);
   }
-  launch();
-  setInterval(launch, 1300);
+  // запуск чуть позже, когда страница полностью загрузилась
+  setTimeout(() => { launch(); setInterval(launch, 1300); }, 300);
 }
 
 // «Jingle Bells» (народная мелодия, общественное достояние)
@@ -728,9 +742,9 @@ document.getElementById("make").addEventListener("click", async () => {
 const canvas = document.getElementById("fx");
 const ctx = canvas.getContext("2d");
 let parts = [];
-function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-resize();
-addEventListener("resize", resize);
+function resizeFx() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resizeFx();
+addEventListener("resize", resizeFx);
 const FX_COLORS = ["#ffd166", "#ff4d6d", "#4cc9f0", "#7ee8a2", "#c77dff", "#ffffff"];
 const rc = () => FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
 

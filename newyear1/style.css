@@ -89,7 +89,7 @@ h1 {
 @keyframes pop { from { transform: scale(0.3); opacity: 0; } }
 
 /* ---------- ёлка ---------- */
-.tree-wrap { margin-top: 4px; }
+.tree-wrap { margin-top: 28px; }
 #tree3d {
   width: min(780px, 98vw);
   height: min(520px, 62vh);
