@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Текст из частиц</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05050f; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = c.width = innerWidth;
+const H = c.height = innerHeight;
+
+const words = ['ЭТО НЕ', 'ВИДЕО', 'ЭТО', 'САЙТ'];
+const particles = [];
+for (let i = 0; i < 3000; i++) {
+  particles.push({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: 0, vy: 0, tx: W / 2, ty: H / 2,
+    hue: 180 + Math.random() * 80
+  });
+}
+
+function setWord(word) {
+  const off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  const g = off.getContext('2d');
+  const size = Math.min(W * 0.9 / (word.length * 0.72), H / 3);
+  g.font = `900 ${size}px Arial, sans-serif`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(word, W / 2, H / 2);
+  const data = g.getImageData(0, 0, W, H).data;
+  const points = [];
+  for (let y = 0; y < H; y += 5)
+    for (let x = 0; x < W; x += 5)
+      if (data[(y * W + x) * 4 + 3] > 128) points.push([x, y]);
+  points.sort(() => Math.random() - 0.5);
+  particles.forEach((p, i) => {
+    const [x, y] = points[i % points.length];
+    p.tx = x; p.ty = y;
+    p.vx += (Math.random() - 0.5) * 50;   // взрыв
+    p.vy += (Math.random() - 0.5) * 50;
+  });
+}
+
+let index = 0, lastSwitch = -Infinity;
+function frame(time) {
+  if (time - lastSwitch > 1800) {
+    setWord(words[index++ % words.length]);
+    lastSwitch = time;
+  }
+  ctx.fillStyle = 'rgba(5, 5, 15, 0.3)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of particles) {
+    p.vx += (p.tx - p.x) * 0.015;
+    p.vy += (p.ty - p.y) * 0.015;
+    p.vx *= 0.88; p.vy *= 0.88;
+    p.x += p.vx; p.y += p.vy;
+    ctx.fillStyle = `hsl(${p.hue + time / 30}, 100%, 60%)`;
+    ctx.fillRect(p.x, p.y, 3, 3);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

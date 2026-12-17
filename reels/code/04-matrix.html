@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матрица</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = c.width = innerWidth;
+const H = c.height = innerHeight;
+
+const chars = 'アイウエオカキクケコサシスセソタチツテト0123456789КОДJS{}<>';
+const size = 28;
+const drops = Array.from({ length: Math.ceil(W / size) }, () => Math.random() * (H / size + 40) - 40);
+const lines = ['Проснись...', 'Ты в коде.', 'Подпишись, чтобы выйти.'];
+let lastTick = 0;
+
+function frame(time) {
+  if (time - lastTick > 45) {           // дождь из символов
+    lastTick = time;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.font = `${size}px monospace`;
+    drops.forEach((y, i) => {
+      const ch = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > 0.97 ? '#ffffff' : '#00ff66';
+      ctx.fillText(ch, i * size, y * size);
+      if (y * size > H && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    });
+  }
+
+  // печатаем сообщение по буквам
+  const t = (time % 12000) - 1500;
+  let shown = Math.max(0, Math.floor(t / 90));
+  ctx.save();
+  ctx.font = 'bold 60px "DejaVu Sans Mono", "Courier New", monospace';
+  ctx.textAlign = 'center';
+  if (shown > 0) {                      // тёмная подложка под текстом
+    const bg = ctx.createLinearGradient(0, H / 2 - 260, 0, H / 2 + 260);
+    bg.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    bg.addColorStop(0.3, 'rgba(0, 0, 0, 0.9)');
+    bg.addColorStop(0.7, 'rgba(0, 0, 0, 0.9)');
+    bg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, H / 2 - 260, W, 520);
+  }
+  ctx.shadowColor = '#00ff66';
+  ctx.shadowBlur = 30;
+  lines.forEach((line, i) => {
+    const part = line.slice(0, shown);
+    shown -= line.length + 8;
+    if (!part) return;
+    const y = H / 2 - 100 + i * 110;
+    ctx.fillStyle = '#d9ffe6';
+    ctx.fillText(part + (shown < 0 && time % 600 < 300 ? '▌' : ''), W / 2, y);
+  });
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

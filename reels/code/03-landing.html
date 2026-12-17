@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA — лендинг</title>
+<style>
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Inter, system-ui, sans-serif;
+  color: #fff;
+  background: #07060f;
+}
+/* северное сияние на фоне */
+.aurora span {
+  position: fixed;
+  width: 80vw; height: 80vw;
+  border-radius: 50%;
+  filter: blur(18vw);
+  opacity: .7;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) { background: #7c3aed; top: -20vw; left: -30vw; }
+.aurora span:nth-child(2) { background: #06b6d4; top: 40vh; right: -40vw; animation-delay: -3s; }
+.aurora span:nth-child(3) { background: #ec4899; bottom: -30vw; left: 0; animation-delay: -6s; }
+@keyframes drift { to { transform: translate(20vw, 10vh) scale(1.3); } }
+
+nav {
+  position: relative;
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 5vw;
+  padding: 3.5vw 5vw;
+  border-radius: 99px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(20px);
+  animation: down .8s .1s both;
+}
+.logo { font-weight: 900; font-size: 6vw; letter-spacing: .5vw; }
+.logo b { color: #22d3ee; }
+.menu { width: 7vw; height: 3.6vw; border-block: .7vw solid #fff; }
+
+.hero { position: relative; padding: 7vw 7vw 0; }
+.badge {
+  display: inline-block;
+  padding: 2vw 4vw;
+  border-radius: 99px;
+  font-size: 3.6vw;
+  background: rgba(34,211,238,.12);
+  border: 1px solid rgba(34,211,238,.5);
+  color: #67e8f9;
+  animation: up .8s .3s both;
+}
+h1 {
+  margin: 4vw 0 4vw;
+  font-size: 13vw;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.5vw;
+}
+h1 span { display: inline-block; animation: up .9s both; }
+h1 span:nth-child(1) { animation-delay: .5s; }
+h1 span:nth-child(2) { animation-delay: .7s; }
+h1 span:nth-child(3) {
+  animation: up .9s .9s both, shine 4s linear infinite;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #22d3ee);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.hero p { font-size: 4.3vw; line-height: 1.5; opacity: .75; animation: up .8s 1.1s both; }
+.buttons { display: flex; gap: 4vw; margin-top: 7vw; animation: up .8s 1.3s both; }
+.btn {
+  position: relative; overflow: hidden;
+  padding: 4.5vw 8vw;
+  border-radius: 99px;
+  font-size: 4.4vw; font-weight: 700;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+}
+.btn.main {
+  border: 0;
+  background: linear-gradient(90deg, #7c3aed, #22d3ee);
+  box-shadow: 0 0 8vw rgba(124,58,237,.7);
+}
+.btn.main::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.6), transparent 70%);
+  animation: sweep 2.5s 2s infinite;
+  transform: translateX(-120%);
+}
+
+/* 3D-карточка с графиком */
+.scene { perspective: 300vw; margin: 8vw 7vw 0; }
+.card {
+  padding: 6vw;
+  border-radius: 6vw;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 6vw 16vw rgba(0,0,0,.5);
+  animation: rise 1.2s 1.5s both, float 6s 2.7s ease-in-out infinite alternate;
+}
+.card h3 { font-size: 4vw; opacity: .6; font-weight: 500; }
+.card strong { display: block; font-size: 10vw; margin: 1vw 0 4vw; }
+.chart { display: flex; align-items: flex-end; gap: 3vw; height: 20vw; }
+.chart i {
+  flex: 1; border-radius: 2vw 2vw 0 0;
+  background: linear-gradient(#22d3ee, #7c3aed);
+  transform-origin: bottom;
+  animation: grow 1s both;
+}
+.chart i:nth-child(1) { height: 40%; animation-delay: 2s; }
+.chart i:nth-child(2) { height: 65%; animation-delay: 2.1s; }
+.chart i:nth-child(3) { height: 50%; animation-delay: 2.2s; }
+.chart i:nth-child(4) { height: 85%; animation-delay: 2.3s; }
+.chart i:nth-child(5) { height: 70%; animation-delay: 2.4s; }
+.chart i:nth-child(6) { height: 100%; animation-delay: 2.5s; }
+
+.ring {
+  position: absolute; top: 2vw; right: -14vw;
+  width: 50vw; height: 50vw; border-radius: 50%;
+  background: conic-gradient(#22d3ee, #a78bfa, #f472b6, #22d3ee);
+  -webkit-mask: radial-gradient(transparent 55%, #000 56%);
+  filter: drop-shadow(0 0 6vw #a78bfa);
+  animation: spin 6s linear infinite;
+  opacity: .9;
+}
+
+@keyframes up   { from { opacity: 0; transform: translateY(8vw); filter: blur(3vw); } }
+@keyframes down { from { opacity: 0; transform: translateY(-8vw); } }
+@keyframes rise { from { opacity: 0; transform: translateY(30vw) rotateX(50deg); } }
+@keyframes float {
+  from { transform: rotateX(12deg) rotateY(-12deg); }
+  to   { transform: rotateX(-8deg) rotateY(12deg) translateY(-4vw); }
+}
+@keyframes grow  { from { transform: scaleY(0); } }
+@keyframes shine { to { background-position: 300% 0; } }
+@keyframes sweep { to { transform: translateX(120%); } }
+@keyframes spin  { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <nav><div class="logo">NOVA<b>.</b></div><div class="menu"></div></nav>
+  <section class="hero">
+    <div class="ring"></div>
+    <div class="badge">Новый релиз 2027</div>
+    <h1><span>Создаём</span> <span>сайты</span> <span>будущего</span></h1>
+    <p>Анимации, 3D и стекло — на чистом HTML, CSS и JavaScript.</p>
+    <div class="buttons">
+      <a class="btn main">Начать</a>
+      <a class="btn">Демо</a>
+    </div>
+  </section>
+  <div class="scene">
+    <div class="card">
+      <h3>Посетители за неделю</h3>
+      <strong>+248%</strong>
+      <div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</body>
+</html>

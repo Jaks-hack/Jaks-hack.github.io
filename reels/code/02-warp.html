@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гиперпрыжок</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #00000a; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = c.width = innerWidth;
+const H = c.height = innerHeight;
+const D = Math.max(W, H);
+
+function newStar(star = {}) {
+  star.x = (Math.random() - 0.5) * D * 2;
+  star.y = (Math.random() - 0.5) * D * 2;
+  star.z = star.pz = Math.random() * D + 1;
+  star.hue = 190 + Math.random() * 70;
+  return star;
+}
+const stars = Array.from({ length: 1600 }, () => newStar());
+
+function frame(time) {
+  // скорость то медленная, то — гиперпрыжок
+  const wave = (Math.sin(time / 1400 - 1.5) + 1) / 2;
+  const speed = 3 + 90 * Math.pow(wave, 6);
+
+  ctx.fillStyle = `rgba(0, 0, 10, ${speed > 20 ? 0.25 : 0.7})`;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.lineCap = 'round';
+
+  for (const s of stars) {
+    s.pz = s.z;
+    s.z -= speed;
+    if (s.z < 1) { newStar(s); s.z = s.pz = D; continue; }
+    const k = D * 0.5;
+    const x = s.x / s.z * k, y = s.y / s.z * k;
+    const px = s.x / s.pz * k, py = s.y / s.pz * k;
+    ctx.strokeStyle = `hsl(${s.hue}, 100%, ${60 + 40 * (1 - s.z / D)}%)`;
+    ctx.lineWidth = (1 - s.z / D) * 5;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+
+  // свечение в центре
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.6);
+  glow.addColorStop(0, `rgba(120, 180, 255, ${0.05 + wave * 0.35})`);
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(-W / 2, -H / 2, W, H);
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

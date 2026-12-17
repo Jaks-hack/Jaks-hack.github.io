@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галактика</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000005; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = c.width = innerWidth;
+const H = c.height = innerHeight;
+const R = Math.min(W, H) * 0.55;
+
+// 9000 звёзд в трёх спиральных рукавах
+const stars = [];
+for (let i = 0; i < 9000; i++) {
+  const r = Math.pow(Math.random(), 1.4) * R;
+  const arm = (i % 3) * (Math.PI * 2 / 3);
+  const g = (Math.random() + Math.random() + Math.random() - 1.5);
+  const spread = g * (0.7 - (r / R) * 0.35);
+  const pink = Math.random() < 0.15;
+  stars.push({
+    r,
+    angle: arm + (r / R) * 5.5 + spread,
+    h: g * R * 0.06 * (1 - r / R),
+    color: r < R * 0.12 ? '#ffe7c2'
+         : pink ? '#ff7ad9'
+         : `hsl(${195 + (r / R) * 75}, 100%, ${85 - (r / R) * 20}%)`,
+    size: Math.random() * 2 + 1
+  });
+}
+
+function frame(time) {
+  ctx.fillStyle = 'rgba(0, 0, 5, 0.4)';
+  ctx.fillRect(0, 0, W, H);
+  const tilt = 1.1 + Math.sin(time / 3000) * 0.3;
+  const cos = Math.cos(tilt), sin = Math.sin(tilt);
+  ctx.globalCompositeOperation = 'lighter';
+
+  for (const s of stars) {
+    const a = s.angle + time * 0.0004 * (R / (s.r + R * 0.2));
+    const x = Math.cos(a) * s.r;
+    const z = Math.sin(a) * s.r;
+    const y = s.h * cos - z * sin;
+    const depth = s.h * sin + z * cos;
+    const k = 900 / (900 + depth);
+    ctx.fillStyle = s.color;
+    ctx.fillRect(W / 2 + x * k, H / 2 + y * k, s.size * k, s.size * k);
+  }
+
+  // яркое ядро
+  const core = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, R * 0.2);
+  core.addColorStop(0, 'rgba(255, 230, 190, 0.35)');
+  core.addColorStop(1, 'rgba(255, 150, 80, 0)');
+  ctx.fillStyle = core;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
